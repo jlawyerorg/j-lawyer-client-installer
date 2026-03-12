@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<install4j version="10.0.3" transformSequenceNumber="10">
-  <directoryPresets config="../j-lawyer-releases/j-lawyer-client" />
-  <application name="j-lawyer.org (Client)" applicationId="2679-5007-8596-7844" mediaDir="./media" compression="9" lzmaCompression="true" pack200Compression="true" shortName="j-lawyer-client" publisher="j-lawyer.org" publisherWeb="https://www.j-lawyer.org" version="2.6.0.2" allPathsRelative="true" macVolumeId="1fed40d665d2ed1b" javaMinVersion="1.8">
+<install4j version="11.0.5" transformSequenceNumber="11">
+  <directoryPresets config="./apple-jkitconsult-2027.p12" />
+  <application name="j-lawyer.org (Client)" applicationId="2679-5007-8596-7844" mediaDir="./media" compression="9" lzmaCompression="true" pack200Compression="true" shortName="j-lawyer-client" publisher="j-lawyer.org" publisherWeb="https://www.j-lawyer.org" version="3.5.0.0" allPathsRelative="true" macVolumeId="1fed40d665d2ed1b" javaMinVersion="1.8">
     <languages>
       <principalLanguage id="de" customLocalizationFile="./j-lawyer-installer-client-i18n.properties" />
       <additionalLanguages>
@@ -21,8 +21,8 @@
       <variable name="download.3rdparty.libreoffice.version" value="7.1.2" />
       <variable name="download.3rdparty.mysql.version" value="5.7" />
     </variables>
-    <codeSigning macPkcs12File="./apple-codesigning-jkitconsult.p12" windowsEnabled="true" windowsPkcs12File="./windows-codesigning-sectigo-jenskutschke.pfx" />
-    <jreBundles jdkProviderId="Liberica" release="17/17.0.9+11">
+    <codeSigning macEnabled="true" macPkcs12File="./apple-jkitconsult-2027.p12" windowsPkcs12File="./windows-codesigning-sectigo-jenskutschke.pfx" macNotarize="true" macApiIssuer="ba37b339-154b-470f-ad78-9f9cb90e2854" macApiKey="YVU33UGRT6" macApiPrivateKey="./AuthKey_YVU33UGRT6.p8" />
+    <jreBundles jdkProviderId="Liberica" release="17/17.0.17+15">
       <modules>
         <defaultModules set="all" />
       </modules>
@@ -64,16 +64,21 @@
     </components>
   </files>
   <launchers>
-    <launcher name="j-lawyer-Client" id="27">
-      <executable name="j-lawyer-Client" iconSet="true" executableDir="." executableMode="gui" checkConsoleParameter="true" dpiAware="false">
+    <launcher name="j-lawyer-Client" id="27" addMacEntitlements="true" macEntitlementsFile="./entitlements.xml">
+      <executable name="j-lawyer-Client" iconSet="true" executableDir="." executableMode="gui" checkConsoleParameter="true" dpiAware="true">
         <versionInfo include="true" fileVersion="${compiler:sys.version}" fileDescription="j-lawyer.org Client" legalCopyright="https://www.gnu.org/licenses/agpl-3.0.de.html" internalName="${compiler:sys.shortName}" productName="${compiler:sys.fullName}" />
       </executable>
       <splashScreen show="true" bitmapFile="../j-lawyer-releases/j-lawyer-client/j-lawyer-startup-splash.png" />
-      <java mainClass="com.jdimension.jlawyer.client.Main" vmParameters="-Xmx3072M --add-exports=java.base/sun.security.action=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED -Djava.security.auth.login.config=auth.conf -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.keyStore=ks.jpg -Dlog4j2.formatMsgNoLookups=true -Duser.language=de -Duser.country=DE -Dmail.mime.encodeparameters=false -Djdk.tls.namedGroups=&quot;secp256r1, secp384r1, secp521r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192&quot;" preferredVM="client">
+      <java mainClass="com.jdimension.jlawyer.client.Main" vmParameters="-Xmx4096M --add-exports=java.base/sun.security.action=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED -Djava.security.auth.login.config=auth.conf -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.keyStore=ks.jpg -Dlog4j2.formatMsgNoLookups=true -Duser.language=de -Duser.country=DE -Dmail.mime.encodeparameters=false -Djdk.tls.namedGroups=&quot;secp256r1, secp384r1, secp521r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192&quot;" preferredVM="client">
         <classPath>
           <archive location="j-lawyer-client.jar" failOnError="false" />
         </classPath>
       </java>
+      <infoPlist>&lt;key&gt;NSMicrophoneUsageDescription&lt;/key&gt;
+&lt;string&gt;This app requires access to the microphone for recording audio.&lt;/string&gt;
+&lt;key&gt;NSNetworkUsageDescription&lt;/key&gt;
+&lt;string&gt;This app requires network access to communicate with the server and provide its functionality.&lt;/string&gt;
+</infoPlist>
       <iconImageFiles>
         <file path="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-32px.png" />
         <file path="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-128px.png" />
@@ -1552,7 +1557,7 @@ return true;
           </screen>
           <screen id="8" beanClass="com.install4j.runtime.beans.screens.InstallationScreen" rollbackBarrier="true">
             <actions>
-              <action name="Delete lib folder before installing update" id="1023" beanClass="com.install4j.runtime.beans.actions.files.DeleteFileAction" actionElevationType="elevated" rollbackBarrierExitCode="0" multiExec="true" failureStrategy="askRetryQuit" errorMessage="Alte Bibliotheken konnten nicht entfernt werden.">
+              <action name="Delete lib folder before installing update" id="1023" beanClass="com.install4j.runtime.beans.actions.files.DeleteFileAction" actionElevationType="elevated" rollbackBarrierExitCode="0" multiExec="true" failureStrategy="ask" errorMessage="Alte Bibliotheken konnten nicht entfernt werden.">
                 <serializedBean>
                   <property name="files" type="array" class="java.io.File" length="1">
                     <element index="0">
@@ -2000,9 +2005,6 @@ return console.askYesNo(message, true);
     <windows name="Windows-x64" id="29" architecture="64">
       <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_windows_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
     </windows>
-    <macos name="Mac OS X Single Bundle Intel" id="30" mediaFileName="${compiler:sys.shortName}_macos_Intel-x64_${compiler:sys.version}" launcherId="27">
-      <jreBundle jdkProviderId="Liberica" release="17/17.0.4.1+1" includedJre="OpenJDK8U-jre_x64_mac_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
-    </macos>
     <unixInstaller name="Unix Installer" id="31">
       <jreBundle includedJre="OpenJDK8U-jre_x64_linux_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
     </unixInstaller>
@@ -2024,19 +2026,24 @@ update-alternatives --set java /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.181.b15-5.f
     <unixInstaller name="Unix Installer ARM64" id="1014" mediaFileName="${compiler:sys.shortName}_unix_ARM64_${compiler:sys.version}">
       <jreBundle jreBundleSource="none" includedJre="OpenJDK8U-jre_x64_linux_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
     </unixInstaller>
-    <macos name="Mac OS X Single Bundle M1 ARM64" id="1018" mediaFileName="${compiler:sys.shortName}_macos_M1-ARM64_${compiler:sys.version}" architecture="aarch64" launcherId="27">
-      <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_mac_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
-    </macos>
     <windows name="Windows-ARM64" id="1022" architecture="arm64">
       <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_windows_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
     </windows>
+    <macosArchive name="macOS Single Bundle Archive Apple Silicon" id="1028" mediaFileName="${compiler:sys.shortName}_macos_AppleSilicon_${compiler:sys.version}" launcherId="27">
+      <topLevelFiles>
+        <symlink name="Programme" target="/Applications" />
+      </topLevelFiles>
+    </macosArchive>
+    <macosArchive name="macOS Single Bundle Archive Intel" id="1044" mediaFileName="${compiler:sys.shortName}_macos_Intel-x64_${compiler:sys.version}" architecture="amd64" launcherId="27">
+      <topLevelFiles>
+        <symlink name="Programme" target="/Applications" />
+      </topLevelFiles>
+    </macosArchive>
   </mediaSets>
   <buildIds buildAll="false">
     <mediaSet refId="29" />
-    <mediaSet refId="30" />
     <mediaSet refId="31" />
-    <mediaSet refId="1014" />
-    <mediaSet refId="1018" />
-    <mediaSet refId="1022" />
+    <mediaSet refId="1028" />
+    <mediaSet refId="1044" />
   </buildIds>
 </install4j>

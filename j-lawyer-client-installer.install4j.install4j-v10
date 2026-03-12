@@ -1,0 +1,2045 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<install4j version="10.0.3" transformSequenceNumber="10">
+  <directoryPresets config="../j-lawyer-releases/j-lawyer-client" />
+  <application name="j-lawyer.org (Client)" applicationId="2679-5007-8596-7844" mediaDir="./media" compression="9" lzmaCompression="true" pack200Compression="true" shortName="j-lawyer-client" publisher="j-lawyer.org" publisherWeb="https://www.j-lawyer.org" version="3.1.0.3" allPathsRelative="true" macVolumeId="1fed40d665d2ed1b" javaMinVersion="1.8">
+    <languages>
+      <principalLanguage id="de" customLocalizationFile="./j-lawyer-installer-client-i18n.properties" />
+      <additionalLanguages>
+        <language id="en" customLocalizationFile="./j-lawyer-installer-client-i18n_en.properties" />
+      </additionalLanguages>
+    </languages>
+    <variables>
+      <variable name="win64.libreoffice.batchfile" value="libreoffice7-install-win64.bat" />
+      <variable name="win32.libreoffice.batchfile" value="libreoffice7-install-win32.bat" />
+      <variable name="linux.libreoffice.batchfile" value="libreoffice-install-linux.sh" />
+      <variable name="win32.libreoffice.downloadfile" value="LibreOffice_7.1.2_Win_x86.msi" />
+      <variable name="download.base" value="https://www.j-lawyer.org/downloads/" />
+      <variable name="download.3rdparty.base" value="https://www.j-lawyer.org/downloads/installer-3rdparty/" />
+      <variable name="mac.libreoffice.downloadfile" value="LibreOffice_7.1.2_MacOS_x86-64.dmg" />
+      <variable name="mac.libreoffice.downloadfile-langpack" value="LibreOffice_7.1.2_MacOS_x86-64_langpack_de.dmg" />
+      <variable name="win64.libreoffice.downloadfile" value="LibreOffice_7.1.2_Win_x64.msi" description="reset to 32Bit installer - unoconv does currently not work with 64Bit LibreOffice/Python" />
+      <variable name="download.3rdparty.libreoffice.version" value="7.1.2" />
+      <variable name="download.3rdparty.mysql.version" value="5.7" />
+    </variables>
+    <codeSigning macPkcs12File="./apple-codesigning-jkitconsult.p12" windowsPkcs12File="./windows-codesigning-sectigo-jenskutschke.pfx" />
+    <jreBundles jdkProviderId="Liberica" release="17/17.0.9+11">
+      <modules>
+        <defaultModules set="all" />
+      </modules>
+    </jreBundles>
+  </application>
+  <files defaultOverwriteMode="1">
+    <mountPoints>
+      <mountPoint id="25" location="lib" />
+      <mountPoint id="26" location="unoconv-master" />
+      <mountPoint id="1019" location="office2pdf" />
+      <mountPoint id="24" />
+    </mountPoints>
+    <entries>
+      <dirEntry mountPoint="25" file="../j-lawyer-releases/j-lawyer-client/lib" overwriteMode="1" overrideOverwriteMode="true" subDirectory="lib" />
+      <dirEntry mountPoint="26" file="../j-lawyer-releases/j-lawyer-client/unoconv-master" subDirectory="unoconv-master" />
+      <dirEntry mountPoint="1019" file="../j-lawyer-releases/j-lawyer-client/office2pdf" subDirectory="office2pdf" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/j-lawyer-client.jar" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-16px.png" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-32px.png" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-64px.png" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/run-mac.sh" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/run.bat" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/run.sh" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/unoconv.bat" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/run-ipv4.bat" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/add-to-desktop.sh" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/j-lawyer-client.desktop" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/jsb.dll" overwriteMode="1" overrideOverwriteMode="true" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/libjsb.jnilib" overwriteMode="1" overrideOverwriteMode="true" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/libjsb.so" overwriteMode="1" overrideOverwriteMode="true" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/ks.jpg" overwriteMode="1" overrideOverwriteMode="true" />
+      <fileEntry mountPoint="24" file="../j-lawyer-releases/j-lawyer-client/office2pdf.bat" overwriteMode="1" overrideOverwriteMode="true" />
+    </entries>
+    <components>
+      <component name="j-lawyer Client" id="22" displayDescription="true" changeable="false">
+        <description>${i18n:components.j-lawyer-client.description}</description>
+        <include all="true" />
+      </component>
+    </components>
+  </files>
+  <launchers>
+    <launcher name="j-lawyer-Client" id="27" addMacEntitlements="true" macEntitlementsFile="./entitlements.xml">
+      <executable name="j-lawyer-Client" iconSet="true" executableDir="." executableMode="gui" checkConsoleParameter="true" dpiAware="true">
+        <versionInfo include="true" fileVersion="${compiler:sys.version}" fileDescription="j-lawyer.org Client" legalCopyright="https://www.gnu.org/licenses/agpl-3.0.de.html" internalName="${compiler:sys.shortName}" productName="${compiler:sys.fullName}" />
+      </executable>
+      <splashScreen show="true" bitmapFile="../j-lawyer-releases/j-lawyer-client/j-lawyer-startup-splash.png" />
+      <java mainClass="com.jdimension.jlawyer.client.Main" vmParameters="-Xmx4096M --add-exports=java.base/sun.security.action=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED --add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED -Djava.security.auth.login.config=auth.conf -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.keyStore=ks.jpg -Dlog4j2.formatMsgNoLookups=true -Duser.language=de -Duser.country=DE -Dmail.mime.encodeparameters=false -Djdk.tls.namedGroups=&quot;secp256r1, secp384r1, secp521r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192&quot;" preferredVM="client">
+        <classPath>
+          <archive location="j-lawyer-client.jar" failOnError="false" />
+        </classPath>
+      </java>
+      <infoPlist>&lt;key&gt;NSMicrophoneUsageDescription&lt;/key&gt;
+&lt;string&gt;This app requires access to the microphone for recording audio.&lt;/string&gt;
+&lt;key&gt;NSNetworkUsageDescription&lt;/key&gt;
+&lt;string&gt;This app requires network access to communicate with the server and provide its functionality.&lt;/string&gt;
+</infoPlist>
+      <iconImageFiles>
+        <file path="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-32px.png" />
+        <file path="../j-lawyer-releases/j-lawyer-client/j-lawyer-logo-128px.png" />
+      </iconImageFiles>
+    </launcher>
+  </launchers>
+  <installerGui>
+    <applications>
+      <application id="installer" beanClass="com.install4j.runtime.beans.applications.InstallerApplication" actionElevationType="elevated" launchInNewProcess="false">
+        <startup>
+          <screen id="1" beanClass="com.install4j.runtime.beans.screens.StartupScreen" rollbackBarrierExitCode="0">
+            <actions>
+              <action id="13" beanClass="com.install4j.runtime.beans.actions.misc.RequestPrivilegesAction" actionElevationType="none">
+                <serializedBean>
+                  <property name="obtainIfAdminMac" type="boolean" value="true" />
+                  <property name="obtainIfNormalMac" type="boolean" value="true" />
+                  <property name="obtainIfNormalWin" type="boolean" value="true" />
+                </serializedBean>
+              </action>
+            </actions>
+          </screen>
+        </startup>
+        <screens>
+          <screen id="2" beanClass="com.install4j.runtime.beans.screens.WelcomeScreen" styleId="649">
+            <actions>
+              <action id="3" beanClass="com.install4j.runtime.beans.actions.misc.LoadResponseFileAction" multiExec="true">
+                <serializedBean>
+                  <property name="excludedVariables" type="array" elementType="string" length="1">
+                    <element index="0">sys.installationDir</element>
+                  </property>
+                </serializedBean>
+                <condition>context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+              </action>
+            </actions>
+            <formComponents>
+              <formComponent id="36" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent">
+                <serializedBean>
+                  <property name="labelText" type="string">${form:welcomeMessage}</property>
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+              </formComponent>
+              <formComponent id="37" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">String message = context.getMessage("ConsoleWelcomeLabel", context.getApplicationName());
+return console.askOkCancel(message, true);
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+              <formComponent id="38" beanClass="com.install4j.runtime.beans.formcomponents.UpdateAlertComponent" useExternalParametrization="true" externalParametrizationName="Update Alert" externalParametrizationMode="include">
+                <externalParametrizationPropertyNames>
+                  <propertyName>updateCheck</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="39" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetTop="20">
+                <serializedBean>
+                  <property name="labelText" type="string">${i18n:ClickNext}</property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="481" beanClass="com.install4j.runtime.beans.screens.LicenseScreen">
+            <formComponents>
+              <formComponent id="483" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent">
+                <serializedBean>
+                  <property name="labelText" type="string">${i18n:LicenseLabel3}</property>
+                </serializedBean>
+              </formComponent>
+              <formComponent id="484" beanClass="com.install4j.runtime.beans.formcomponents.LicenseComponent" useExternalParametrization="true" externalParametrizationName="License Agreement" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="displayedText" type="string">&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+
+&lt;html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"&gt;
+&lt;head&gt;
+ &lt;meta http-equiv="Content-Type" content="text/html; charset=utf-8" /&gt;
+ &lt;title&gt;GNU Affero General Public License - GNU Project - Free Software Foundation (FSF)&lt;/title&gt;
+ &lt;link rel="alternate" type="application/rdf+xml"
+       href="http://www.gnu.org/licenses/agpl-3.0.rdf" /&gt; 
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3 style="text-align: center;"&gt;GNU AFFERO GENERAL PUBLIC LICENSE&lt;/h3&gt;
+&lt;p style="text-align: center;"&gt;Version 3, 19 November 2007&lt;/p&gt;
+
+&lt;p&gt;Copyright &amp;copy; 2007 Free Software Foundation,
+Inc. &amp;lt;&lt;a href="https://fsf.org/"&gt;https://fsf.org/&lt;/a&gt;&amp;gt;
+ &lt;br /&gt;
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.&lt;/p&gt;
+
+&lt;h3&gt;&lt;a name="preamble"&gt;&lt;/a&gt;Preamble&lt;/h3&gt;
+
+&lt;p&gt;The GNU Affero General Public License is a free, copyleft license
+for software and other kinds of works, specifically designed to ensure
+cooperation with the community in the case of network server software.&lt;/p&gt;
+
+&lt;p&gt;The licenses for most software and other practical works are
+designed to take away your freedom to share and change the works.  By
+contrast, our General Public Licenses are intended to guarantee your
+freedom to share and change all versions of a program--to make sure it
+remains free software for all its users.&lt;/p&gt;
+
+&lt;p&gt;When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.&lt;/p&gt;
+
+&lt;p&gt;Developers that use our General Public Licenses protect your rights
+with two steps: (1) assert copyright on the software, and (2) offer
+you this License which gives you legal permission to copy, distribute
+and/or modify the software.&lt;/p&gt;
+
+&lt;p&gt;A secondary benefit of defending all users' freedom is that
+improvements made in alternate versions of the program, if they
+receive widespread use, become available for other developers to
+incorporate.  Many developers of free software are heartened and
+encouraged by the resulting cooperation.  However, in the case of
+software used on network servers, this result may fail to come about.
+The GNU General Public License permits making a modified version and
+letting the public access it on a server without ever releasing its
+source code to the public.&lt;/p&gt;
+
+&lt;p&gt;The GNU Affero General Public License is designed specifically to
+ensure that, in such cases, the modified source code becomes available
+to the community.  It requires the operator of a network server to
+provide the source code of the modified version running there to the
+users of that server.  Therefore, public use of a modified version, on
+a publicly accessible server, gives the public access to the source
+code of the modified version.&lt;/p&gt;
+
+&lt;p&gt;An older license, called the Affero General Public License and
+published by Affero, was designed to accomplish similar goals.  This is
+a different license, not a version of the Affero GPL, but Affero has
+released a new version of the Affero GPL which permits relicensing under
+this license.&lt;/p&gt;
+
+&lt;p&gt;The precise terms and conditions for copying, distribution and
+modification follow.&lt;/p&gt;
+
+&lt;h3&gt;&lt;a name="terms"&gt;&lt;/a&gt;TERMS AND CONDITIONS&lt;/h3&gt;
+
+&lt;h4&gt;&lt;a name="section0"&gt;&lt;/a&gt;0. Definitions.&lt;/h4&gt;
+
+&lt;p&gt;&amp;quot;This License&amp;quot; refers to version 3 of the GNU Affero General Public
+License.&lt;/p&gt;
+
+&lt;p&gt;&amp;quot;Copyright&amp;quot; also means copyright-like laws that apply to other kinds
+of works, such as semiconductor masks.&lt;/p&gt;
+
+&lt;p&gt;&amp;quot;The Program&amp;quot; refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as &amp;quot;you&amp;quot;.  &amp;quot;Licensees&amp;quot; and
+&amp;quot;recipients&amp;quot; may be individuals or organizations.&lt;/p&gt;
+
+&lt;p&gt;To &amp;quot;modify&amp;quot; a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a &amp;quot;modified version&amp;quot; of the
+earlier work or a work &amp;quot;based on&amp;quot; the earlier work.&lt;/p&gt;
+
+&lt;p&gt;A &amp;quot;covered work&amp;quot; means either the unmodified Program or a work based
+on the Program.&lt;/p&gt;
+
+&lt;p&gt;To &amp;quot;propagate&amp;quot; a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.&lt;/p&gt;
+
+&lt;p&gt;To &amp;quot;convey&amp;quot; a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.&lt;/p&gt;
+
+&lt;p&gt;An interactive user interface displays &amp;quot;Appropriate Legal Notices&amp;quot;
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section1"&gt;&lt;/a&gt;1. Source Code.&lt;/h4&gt;
+
+&lt;p&gt;The &amp;quot;source code&amp;quot; for a work means the preferred form of the work
+for making modifications to it.  &amp;quot;Object code&amp;quot; means any non-source
+form of a work.&lt;/p&gt;
+
+&lt;p&gt;A &amp;quot;Standard Interface&amp;quot; means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.&lt;/p&gt;
+
+&lt;p&gt;The &amp;quot;System Libraries&amp;quot; of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+&amp;quot;Major Component&amp;quot;, in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.&lt;/p&gt;
+
+&lt;p&gt;The &amp;quot;Corresponding Source&amp;quot; for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.&lt;/p&gt;
+
+&lt;p&gt;The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.&lt;/p&gt;
+
+&lt;p&gt;The Corresponding Source for a work in source code form is that
+same work.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section2"&gt;&lt;/a&gt;2. Basic Permissions.&lt;/h4&gt;
+
+&lt;p&gt;All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.&lt;/p&gt;
+
+&lt;p&gt;You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.&lt;/p&gt;
+
+&lt;p&gt;Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section3"&gt;&lt;/a&gt;3. Protecting Users' Legal Rights From Anti-Circumvention Law.&lt;/h4&gt;
+
+&lt;p&gt;No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.&lt;/p&gt;
+
+&lt;p&gt;When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section4"&gt;&lt;/a&gt;4. Conveying Verbatim Copies.&lt;/h4&gt;
+
+&lt;p&gt;You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.&lt;/p&gt;
+
+&lt;p&gt;You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section5"&gt;&lt;/a&gt;5. Conveying Modified Source Versions.&lt;/h4&gt;
+
+&lt;p&gt;You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:&lt;/p&gt;
+
+&lt;ul&gt;
+
+&lt;li&gt;a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.&lt;/li&gt;
+
+&lt;li&gt;b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    &amp;quot;keep intact all notices&amp;quot;.&lt;/li&gt;
+
+&lt;li&gt;c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.&lt;/li&gt;
+
+&lt;li&gt;d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.&lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;p&gt;A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+&amp;quot;aggregate&amp;quot; if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section6"&gt;&lt;/a&gt;6. Conveying Non-Source Forms.&lt;/h4&gt;
+
+&lt;p&gt;You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:&lt;/p&gt;
+
+&lt;ul&gt;
+
+&lt;li&gt;a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.&lt;/li&gt;
+
+&lt;li&gt;b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.&lt;/li&gt;
+
+&lt;li&gt;c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.&lt;/li&gt;
+
+&lt;li&gt;d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.&lt;/li&gt;
+
+&lt;li&gt;e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.&lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;p&gt;A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.&lt;/p&gt;
+
+&lt;p&gt;A &amp;quot;User Product&amp;quot; is either (1) a &amp;quot;consumer product&amp;quot;, which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, &amp;quot;normally used&amp;quot; refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.&lt;/p&gt;
+
+&lt;p&gt;&amp;quot;Installation Information&amp;quot; for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.&lt;/p&gt;
+
+&lt;p&gt;If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).&lt;/p&gt;
+
+&lt;p&gt;The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.&lt;/p&gt;
+
+&lt;p&gt;Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section7"&gt;&lt;/a&gt;7. Additional Terms.&lt;/h4&gt;
+
+&lt;p&gt;&amp;quot;Additional permissions&amp;quot; are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.&lt;/p&gt;
+
+&lt;p&gt;When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.&lt;/p&gt;
+
+&lt;p&gt;Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:&lt;/p&gt;
+
+&lt;ul&gt;
+
+&lt;li&gt;a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or&lt;/li&gt;
+
+&lt;li&gt;b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or&lt;/li&gt;
+
+&lt;li&gt;c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or&lt;/li&gt;
+
+&lt;li&gt;d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or&lt;/li&gt;
+
+&lt;li&gt;e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or&lt;/li&gt;
+
+&lt;li&gt;f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.&lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;p&gt;All other non-permissive additional terms are considered &amp;quot;further
+restrictions&amp;quot; within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further restriction,
+you may remove that term.  If a license document contains a further
+restriction but permits relicensing or conveying under this License, you
+may add to a covered work material governed by the terms of that license
+document, provided that the further restriction does not survive such
+relicensing or conveying.&lt;/p&gt;
+
+&lt;p&gt;If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.&lt;/p&gt;
+
+&lt;p&gt;Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section8"&gt;&lt;/a&gt;8. Termination.&lt;/h4&gt;
+
+&lt;p&gt;You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).&lt;/p&gt;
+
+&lt;p&gt;However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.&lt;/p&gt;
+
+&lt;p&gt;Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.&lt;/p&gt;
+
+&lt;p&gt;Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section9"&gt;&lt;/a&gt;9. Acceptance Not Required for Having Copies.&lt;/h4&gt;
+
+&lt;p&gt;You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section10"&gt;&lt;/a&gt;10. Automatic Licensing of Downstream Recipients.&lt;/h4&gt;
+
+&lt;p&gt;Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.&lt;/p&gt;
+
+&lt;p&gt;An &amp;quot;entity transaction&amp;quot; is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.&lt;/p&gt;
+
+&lt;p&gt;You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section11"&gt;&lt;/a&gt;11. Patents.&lt;/h4&gt;
+
+&lt;p&gt;A &amp;quot;contributor&amp;quot; is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's &amp;quot;contributor version&amp;quot;.&lt;/p&gt;
+
+&lt;p&gt;A contributor's &amp;quot;essential patent claims&amp;quot; are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, &amp;quot;control&amp;quot; includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.&lt;/p&gt;
+
+&lt;p&gt;Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.&lt;/p&gt;
+
+&lt;p&gt;In the following three paragraphs, a &amp;quot;patent license&amp;quot; is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To &amp;quot;grant&amp;quot; such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.&lt;/p&gt;
+
+&lt;p&gt;If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  &amp;quot;Knowingly relying&amp;quot; means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.&lt;/p&gt;
+
+&lt;p&gt;If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.&lt;/p&gt;
+
+&lt;p&gt;A patent license is &amp;quot;discriminatory&amp;quot; if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.&lt;/p&gt;
+
+&lt;p&gt;Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section12"&gt;&lt;/a&gt;12. No Surrender of Others' Freedom.&lt;/h4&gt;
+
+&lt;p&gt;If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section13"&gt;&lt;/a&gt;13. Remote Network Interaction; Use with the GNU General Public License.&lt;/h4&gt;
+
+&lt;p&gt;Notwithstanding any other provision of this License, if you modify the
+Program, your modified version must prominently offer all users
+interacting with it remotely through a computer network (if your version
+supports such interaction) an opportunity to receive the Corresponding
+Source of your version by providing access to the Corresponding Source
+from a network server at no charge, through some standard or customary
+means of facilitating copying of software.  This Corresponding Source
+shall include the Corresponding Source for any work covered by version 3
+of the GNU General Public License that is incorporated pursuant to the
+following paragraph.&lt;/p&gt;
+
+&lt;p&gt;Notwithstanding any other provision of this License, you have permission
+to link or combine any covered work with a work licensed under version 3
+of the GNU General Public License into a single combined work, and to
+convey the resulting work.  The terms of this License will continue to
+apply to the part which is the covered work, but the work with which it is
+combined will remain governed by version 3 of the GNU General Public
+License.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section14"&gt;&lt;/a&gt;14. Revised Versions of this License.&lt;/h4&gt;
+
+&lt;p&gt;The Free Software Foundation may publish revised and/or new versions of
+the GNU Affero General Public License from time to time.  Such new
+versions will be similar in spirit to the present version, but may differ
+in detail to address new problems or concerns.&lt;/p&gt;
+
+&lt;p&gt;Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU Affero
+General Public License &amp;quot;or any later version&amp;quot; applies to it, you have
+the option of following the terms and conditions either of that
+numbered version or of any later version published by the Free
+Software Foundation.  If the Program does not specify a version number
+of the GNU Affero General Public License, you may choose any version
+ever published by the Free Software Foundation.&lt;/p&gt;
+
+&lt;p&gt;If the Program specifies that a proxy can decide which future
+versions of the GNU Affero General Public License can be used, that
+proxy's public statement of acceptance of a version permanently
+authorizes you to choose that version for the Program.&lt;/p&gt;
+
+&lt;p&gt;Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section15"&gt;&lt;/a&gt;15. Disclaimer of Warranty.&lt;/h4&gt;
+
+&lt;p&gt;THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM &amp;quot;AS IS&amp;quot; WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section16"&gt;&lt;/a&gt;16. Limitation of Liability.&lt;/h4&gt;
+
+&lt;p&gt;IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.&lt;/p&gt;
+
+&lt;h4&gt;&lt;a name="section17"&gt;&lt;/a&gt;17. Interpretation of Sections 15 and 16.&lt;/h4&gt;
+
+&lt;p&gt;If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.&lt;/p&gt;
+
+&lt;p&gt;END OF TERMS AND CONDITIONS&lt;/p&gt;
+
+&lt;h3&gt;&lt;a name="howto"&gt;&lt;/a&gt;How to Apply These Terms to Your New Programs&lt;/h3&gt;
+
+&lt;p&gt;If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.&lt;/p&gt;
+
+&lt;p&gt;To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the &amp;quot;copyright&amp;quot; line and a pointer to where the full notice is found.&lt;/p&gt;
+
+&lt;pre&gt;    &amp;lt;one line to give the program's name and a brief idea of what it does.&amp;gt;
+    Copyright (C) &amp;lt;year&amp;gt;  &amp;lt;name of author&amp;gt;
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as
+    published by the Free Software Foundation, either version 3 of the
+    License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see &amp;lt;https://www.gnu.org/licenses/&amp;gt;.
+&lt;/pre&gt;
+
+&lt;p&gt;Also add information on how to contact you by electronic and paper mail.&lt;/p&gt;
+
+&lt;p&gt;If your software can interact with users remotely through a computer
+network, you should also make sure that it provides a way for users to
+get its source.  For example, if your program is a web application, its
+interface could display a &amp;quot;Source&amp;quot; link that leads users to an archive
+of the code.  There are many ways you could offer source, and different
+solutions will be better for different programs; see section 13 for the
+specific requirements.&lt;/p&gt;
+
+&lt;p&gt;You should also get your employer (if you work as a programmer) or school,
+if any, to sign a &amp;quot;copyright disclaimer&amp;quot; for the program, if necessary.
+For more information on this, and how to apply and follow the GNU AGPL, see
+&amp;lt;&lt;a href="https://www.gnu.org/licenses/"&gt;https://www.gnu.org/licenses/&lt;/a&gt;&amp;gt;.&lt;/p&gt;
+
+&lt;/body&gt;&lt;/html&gt;
+</property>
+                  <property name="fillVertical" type="boolean" value="true" />
+                  <property name="textSource" type="enum" class="com.install4j.runtime.beans.screens.components.TextSource" value="DIRECT" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>textSource</propertyName>
+                  <propertyName>displayedText</propertyName>
+                  <propertyName>displayedTextFile</propertyName>
+                  <propertyName>variableName</propertyName>
+                  <propertyName>acceptInitiallySelected</propertyName>
+                  <propertyName>readAllRequired</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen name="Display beA disclaimer" id="681" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="scrollable" type="boolean" value="false" />
+              <property name="subTitle" type="string">Hinweise zur Nutzung der integrierten beA-Schnittstelle (besonderes elektronisches Anwaltspostfach )</property>
+              <property name="title" type="string">beA</property>
+            </serializedBean>
+            <formComponents>
+              <formComponent id="682" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" useExternalParametrization="true" externalParametrizationName="Header" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="hideIfBlank" type="boolean" value="true" />
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+                <externalParametrizationPropertyNames>
+                  <propertyName>labelText</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="683" beanClass="com.install4j.runtime.beans.formcomponents.HtmlDisplayFormComponent" useExternalParametrization="true" externalParametrizationName="HTML display" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="displayedText" type="string">&lt;html&gt;
+&lt;font color="red"&gt;
+&lt;b&gt;Nutzung der beA-Integration auf eigene Gefahr&lt;/b&gt;
+&lt;br/&gt;&amp;nbsp;&lt;br/&gt;
+j-lawyer.org beinhaltet eine Schnittstelle zum besonderen elektronischen Anwaltspostfach beA der Bundesrechtsanwaltskammer. Eine Nutzung der j-lawyer.org ist ohne eine Nutzung dieser Integration uneingeschränkt möglich.
+&lt;br/&gt;&amp;nbsp;&lt;br/&gt;
+Wird die Integration genutzt, so ist vom Anwender der Empfang, der Versand und sonstige Verarbeitung von beA-Nachrichten zusätzlich über die beA-Weboberfläche zu verifizieren. Die vollständige Korrektheit der beA-Integration in j-lawyer.org kann nicht gewährleistet werden.
+&lt;br/&gt;&amp;nbsp;&lt;br/&gt;
+&lt;b&gt;Sind Sie damit nicht einverstanden, so brechen Sie die Installation an dieser Stelle ab. &lt;/b&gt;
+&lt;/font&gt;
+&lt;/html&gt;
+
+</property>
+                  <property name="fillVertical" type="boolean" value="true" />
+                  <property name="textSource" type="enum" class="com.install4j.runtime.beans.screens.components.TextSource" value="DIRECT" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>textSource</propertyName>
+                  <propertyName>displayedText</propertyName>
+                  <propertyName>displayedTextFile</propertyName>
+                  <propertyName>variableName</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="684" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">console.waitForEnter();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="4" beanClass="com.install4j.runtime.beans.screens.InstallationDirectoryScreen">
+            <condition>!context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+            <actions>
+              <action id="5" beanClass="com.install4j.runtime.beans.actions.misc.LoadResponseFileAction" multiExec="true">
+                <serializedBean>
+                  <property name="excludedVariables" type="array" elementType="string" length="1">
+                    <element index="0">sys.installationDir</element>
+                  </property>
+                </serializedBean>
+                <condition>context.getVariable("sys.responseFile") == null</condition>
+              </action>
+            </actions>
+            <formComponents>
+              <formComponent id="488" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetBottom="25">
+                <serializedBean>
+                  <property name="labelText" type="string">${i18n:SelectDirLabel(${compiler:sys.fullName})}</property>
+                </serializedBean>
+              </formComponent>
+              <formComponent id="489" beanClass="com.install4j.runtime.beans.formcomponents.InstallationDirectoryChooserComponent" useExternalParametrization="true" externalParametrizationName="Installation Directory Chooser" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="requestFocus" type="boolean" value="true" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>suggestAppDir</propertyName>
+                  <propertyName>validateApplicationId</propertyName>
+                  <propertyName>existingDirWarning</propertyName>
+                  <propertyName>checkWritable</propertyName>
+                  <propertyName>manualEntryAllowed</propertyName>
+                  <propertyName>checkFreeSpace</propertyName>
+                  <propertyName>showRequiredDiskSpace</propertyName>
+                  <propertyName>showFreeDiskSpace</propertyName>
+                  <propertyName>allowSpacesOnUnix</propertyName>
+                  <propertyName>validationScript</propertyName>
+                  <propertyName>standardValidation</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="6" beanClass="com.install4j.runtime.beans.screens.ComponentsScreen">
+            <formComponents>
+              <formComponent id="492" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent">
+                <serializedBean>
+                  <property name="labelText" type="string">${i18n:SelectComponentsLabel2}</property>
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+              </formComponent>
+              <formComponent id="493" beanClass="com.install4j.runtime.beans.formcomponents.ComponentSelectorComponent" useExternalParametrization="true" externalParametrizationName="Installation Components" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="fillVertical" type="boolean" value="true" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>selectionChangedScript</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="7" beanClass="com.install4j.runtime.beans.screens.StandardProgramGroupScreen">
+            <serializedBean>
+              <property name="programGroupName" type="string">${compiler:sys.fullName}</property>
+            </serializedBean>
+            <condition>!context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+          </screen>
+          <screen name="LibreOffice installation on Windows" id="84" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="subTitle" type="string">${i18n:screens.libreofficeinstall.subtitle}</property>
+              <property name="title" type="string">${i18n:screens.libreofficeinstall.title}</property>
+            </serializedBean>
+            <condition>!context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+            <validation>// need to set libreoffice.path so that we can later add it to PATH variable on windows
+if("install".equalsIgnoreCase((String)context.getVariable("libreoffice.installmode"))) {
+    // default install location is %ProgramFiles%\LibreOffice
+    String programFiles="C:\\Program Files";
+    if(Util.isWindows()) {
+        programFiles=WinEnvVars.getenv("ProgramFiles");
+    }
+    if(Util.is64BitWindows()) {
+        // need to install 32 Bit LibreOffice due to unoconv not working
+        //programFiles=WinEnvVars.getenv("ProgramFiles(x86)");
+    }
+    context.setVariable("libreoffice.path", programFiles + "\\LibreOffice\\program");
+} else {
+    String s=((JTextField)formEnvironment.getFormComponentById("86").getConfigurationObject()).getText();
+    context.setVariable("libreoffice.path", s);
+}
+Util.logInfo(null, "PATH for LibreOffice: " + (String)(context.getVariable("libreoffice.path")));
+
+
+
+
+if("install".equalsIgnoreCase((String)context.getVariable("libreoffice.installmode"))) {
+    // we install LO, so the selected value does not matter
+    return true;
+}
+
+Util.logInfo(null, "selection: " + (String)context.getVariable("libreoffice.localdir"));
+Util.logInfo(null, "selection2: " + ((JTextField)formEnvironment.getFormComponentById("86").getConfigurationObject()).getText());
+String selection=((JTextField)formEnvironment.getFormComponentById("86").getConfigurationObject()).getText();
+
+
+if(Util.isWindows()) {
+    File so=new File(selection + File.separator + "soffice.exe");
+    File lo=new File(selection + File.separator + "libreoffice.exe");
+    if(so.exists() || lo.exists()) {
+        Util.logInfo(null, "win valid");
+        return true;
+    }
+}
+
+if(Util.isLinux() || Util.isMacOS()) {
+    File so=new File(selection + File.separator + "soffice");
+    File lo=new File(selection + File.separator + "libreoffice");
+    if(so.exists() || lo.exists()) {
+        Util.logInfo(null, "mac lin valid");
+        return true;
+    }
+}
+
+Util.logInfo(null, "invalid");
+Util.showErrorMessage(context.getMessage("error.uselocal.libreoffice"));
+return false;</validation>
+            <preActivation>Util.logInfo(null, "updateinstallation: " + context.getBooleanVariable("sys.confirmedUpdateInstallation"));
+
+
+context.setVariable("libreoffice.installmode", "install");
+//context.setVariable("libreoffice.installmode", "selectlocal");
+
+if(Util.isWindows()) {
+    // default location is C:\Program Files(x86)\LibreOffice 5
+    String defaultLoc=WinEnvVars.getenv("ProgramFiles(x86)") + File.separator + "LibreOffice 6" + File.separator + "program";
+    Util.logInfo(null, "LO default location: " + defaultLoc);
+    
+    ((JTextField)formEnvironment.getFormComponentById("86").
+        getConfigurationObject()).setText(defaultLoc);
+        File f1=new File(defaultLoc + File.separator + "soffice.exe");
+        if(f1.exists()) {
+            context.setVariable("libreoffice.installmode", "selectlocal");
+            ((JRadioButton)formEnvironment.getFormComponentById("89").
+                    getConfigurationObject()).setSelected(true);
+                    return;
+        }
+        File f2=new File(defaultLoc + File.separator + "libreoffice.exe");
+                if(f2.exists()) {
+                    context.setVariable("libreoffice.installmode", "selectlocal");
+                    ((JRadioButton)formEnvironment.getFormComponentById("89").
+                            getConfigurationObject()).setSelected(true);
+                            return;
+                }
+}
+
+if(Util.isMacOS()) {
+    // default location is /Applications/LibreOffice.app/Contents/MacOS
+    ((JTextField)formEnvironment.getFormComponentById("86").
+        getConfigurationObject()).setText("/Applications/LibreOffice.app/Contents/MacOS");
+        
+        
+        File f1=new File("/Applications/LibreOffice.app/Contents/MacOS" + File.separator + "soffice");
+                if(f1.exists()) {
+                    context.setVariable("libreoffice.installmode", "selectlocal");
+                    ((JRadioButton)formEnvironment.getFormComponentById("89").
+                            getConfigurationObject()).setSelected(true);
+                            return;
+                }
+                File f2=new File("/Applications/LibreOffice.app/Contents/MacOS" + File.separator + "libreoffice");
+                        if(f2.exists()) {
+                            context.setVariable("libreoffice.installmode", "selectlocal");
+                            ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                    getConfigurationObject()).setSelected(true);
+                                    return;
+                        }
+        
+}
+
+if(Util.isLinux()) {
+    // no need to worry, it will be on the PATH anyway, but let's check if it's there
+    ((JTextField)formEnvironment.getFormComponentById("86").
+            getConfigurationObject()).setText("/usr/bin");
+    ((JRadioButton)formEnvironment.getFormComponentById("88").getConfigurationObject()).setEnabled(false);
+            
+    // we expect LibreOffice to be installed manually before, so enable the manual option and disable the other so it cannot be clicked
+    ((JRadioButton)formEnvironment.getFormComponentById("89").getConfigurationObject()).setSelected(true);
+    
+    
+    File f1=new File("/usr/bin" + File.separator + "soffice");
+                            if(f1.exists()) {
+                                context.setVariable("libreoffice.installmode", "selectlocal");
+                                ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                        getConfigurationObject()).setSelected(true);
+                                        return;
+                            }
+                            File f2=new File("/usr/bin" + File.separator + "libreoffice");
+                                    if(f2.exists()) {
+                                        context.setVariable("libreoffice.installmode", "selectlocal");
+                                        ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                                getConfigurationObject()).setSelected(true);
+                                                return;
+                                    }
+    
+}</preActivation>
+            <formComponents>
+              <formComponent name="radioLibreOfficeInstall" id="88" beanClass="com.install4j.runtime.beans.formcomponents.SingleRadiobuttonComponent">
+                <serializedBean>
+                  <property name="initiallySelected" type="boolean" value="true" />
+                  <property name="radioButtonLabel" type="string">${i18n:screens.libreofficeinstall.install}</property>
+                  <property name="selectionScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string" />
+                    </object>
+                  </property>
+                  <property name="variableName" type="string">libreoffice.installmode</property>
+                  <property name="variableValue" type="string">install</property>
+                </serializedBean>
+              </formComponent>
+              <formComponent name="radioLibreOfficeSelectLocal" id="89" beanClass="com.install4j.runtime.beans.formcomponents.SingleRadiobuttonComponent">
+                <serializedBean>
+                  <property name="radioButtonLabel" type="string">${i18n:screens.libreofficeinstall.uselocal}</property>
+                  <property name="selectionScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string" />
+                    </object>
+                  </property>
+                  <property name="variableName" type="string">libreoffice.installmode</property>
+                  <property name="variableValue" type="string">selectlocal</property>
+                </serializedBean>
+              </formComponent>
+              <formComponent name="chooseLibreOfficeLocalDir" id="86" beanClass="com.install4j.runtime.beans.formcomponents.DirectoryChooserComponent">
+                <serializedBean>
+                  <property name="initialBrowserDirectory" type="string">${installer:sys.userHome}</property>
+                  <property name="initialFile" type="string">${installer:sys.userHome}</property>
+                  <property name="labelText" type="string">${i18n:screens.libreofficeinstall.selectpath}</property>
+                  <property name="manualEntryAllowed" type="boolean" value="false" />
+                  <property name="validationScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string" />
+                    </object>
+                  </property>
+                  <property name="variableName" type="string">libreoffice.localdir</property>
+                </serializedBean>
+                <initScript>Util.logInfo(null, "updateinstallation: " + context.getBooleanVariable("sys.confirmedUpdateInstallation"));
+
+
+context.setVariable("libreoffice.installmode", "install");
+//context.setVariable("libreoffice.installmode", "selectlocal");
+
+if(Util.isWindows()) {
+    // default location is C:\Program Files\LibreOffice
+    String defaultLoc=WinEnvVars.getenv("ProgramFiles") + File.separator + "LibreOffice" + File.separator + "program";
+    Util.logInfo(null, "LO default location: " + defaultLoc);
+    
+    ((JTextField)formEnvironment.getFormComponentById("86").
+        getConfigurationObject()).setText(defaultLoc);
+        File f1=new File(defaultLoc + File.separator + "soffice.exe");
+        if(f1.exists()) {
+            context.setVariable("libreoffice.installmode", "selectlocal");
+            ((JRadioButton)formEnvironment.getFormComponentById("89").
+                    getConfigurationObject()).setSelected(true);
+                    return;
+        }
+        File f2=new File(defaultLoc + File.separator + "libreoffice.exe");
+                if(f2.exists()) {
+                    context.setVariable("libreoffice.installmode", "selectlocal");
+                    ((JRadioButton)formEnvironment.getFormComponentById("89").
+                            getConfigurationObject()).setSelected(true);
+                            return;
+                }
+}
+
+if(Util.isMacOS()) {
+    // default location is /Applications/LibreOffice.app/Contents/MacOS
+    ((JTextField)formEnvironment.getFormComponentById("86").
+        getConfigurationObject()).setText("/Applications/LibreOffice.app/Contents/MacOS");
+        
+        
+        File f1=new File("/Applications/LibreOffice.app/Contents/MacOS" + File.separator + "soffice");
+                if(f1.exists()) {
+                    context.setVariable("libreoffice.installmode", "selectlocal");
+                    ((JRadioButton)formEnvironment.getFormComponentById("89").
+                            getConfigurationObject()).setSelected(true);
+                            return;
+                }
+                File f2=new File("/Applications/LibreOffice.app/Contents/MacOS" + File.separator + "libreoffice");
+                        if(f2.exists()) {
+                            context.setVariable("libreoffice.installmode", "selectlocal");
+                            ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                    getConfigurationObject()).setSelected(true);
+                                    return;
+                        }
+        
+}
+
+if(Util.isLinux()) {
+    // no need to worry, it will be on the PATH anyway, but let's check if it's there
+    ((JTextField)formEnvironment.getFormComponentById("86").
+            getConfigurationObject()).setText("/usr/bin");
+    ((JRadioButton)formEnvironment.getFormComponentById("88").getConfigurationObject()).setEnabled(false);
+            
+    // we expect LibreOffice to be installed manually before, so enable the manual option and disable the other so it cannot be clicked
+    ((JRadioButton)formEnvironment.getFormComponentById("89").getConfigurationObject()).setSelected(true);
+    
+    
+    File f1=new File("/usr/bin" + File.separator + "soffice");
+                            if(f1.exists()) {
+                                context.setVariable("libreoffice.installmode", "selectlocal");
+                                ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                        getConfigurationObject()).setSelected(true);
+                                        return;
+                            }
+                            File f2=new File("/usr/bin" + File.separator + "libreoffice");
+                                    if(f2.exists()) {
+                                        context.setVariable("libreoffice.installmode", "selectlocal");
+                                        ((JRadioButton)formEnvironment.getFormComponentById("89").
+                                                getConfigurationObject()).setSelected(true);
+                                                return;
+                                    }
+    
+}</initScript>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen name="LibreOffice progress" id="183" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="subTitle" type="string">LibreOffice ${compiler:download.3rdparty.libreoffice.version} in ${installer:sys.downloadsDir}</property>
+              <property name="title" type="string">${i18n:screens.libreofficeinstall.progress.title}</property>
+            </serializedBean>
+            <condition>!context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+            <preActivation>context.getWizardContext().setControlButtonEnabled(ControlButtonType.CANCEL, false);
+</preActivation>
+            <postActivation>context.getWizardContext().setControlButtonVisible(ControlButtonType.NEXT, false);
+context.getWizardContext().setControlButtonVisible(ControlButtonType.PREVIOUS, false);
+context.goForward(1, true, true);
+</postActivation>
+            <actions>
+              <action name="Download LibreOffice Win32" id="188" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:win32.libreoffice.downloadfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.3rdparty.base}${compiler:win32.libreoffice.downloadfile}</property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; !(Util.is64BitWindows()) &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())
+
+</condition>
+              </action>
+              <action name="Download libreoffice-install-win32.bat" id="275" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:win32.libreoffice.batchfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.base}${installer:sys.version}/${compiler:win32.libreoffice.batchfile}</property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; !(Util.is64BitWindows()) &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())
+
+</condition>
+              </action>
+              <action name="Download LibreOffice Win64" id="190" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:win64.libreoffice.downloadfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.3rdparty.base}${compiler:win64.libreoffice.downloadfile}</property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; Util.is64BitWindows() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action name="Download libreoffice-install-win64.bat" id="276" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:win64.libreoffice.batchfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.base}${installer:sys.version}/${compiler:win64.libreoffice.batchfile}</property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; Util.is64BitWindows() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())
+
+</condition>
+              </action>
+              <action name="Download LibreOffice Mac" id="321" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:mac.libreoffice.downloadfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.3rdparty.base}${compiler:mac.libreoffice.downloadfile}</property>
+                </serializedBean>
+                <condition>Util.isMacOS() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action name="Download LibreOffice-langpack Mac" id="815" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:mac.libreoffice.downloadfile-langpack}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.3rdparty.base}${compiler:mac.libreoffice.downloadfile-langpack}</property>
+                </serializedBean>
+                <condition>Util.isMacOS() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action name="Download libreoffice-install-linux.sh" id="322" beanClass="com.install4j.runtime.beans.actions.net.DownloadFileAction" actionElevationType="elevated" errorMessage="${i18n:error.download.libreoffice}">
+                <serializedBean>
+                  <property name="deleteOnExit" type="boolean" value="true" />
+                  <property name="targetFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:linux.libreoffice.batchfile}</string>
+                    </object>
+                  </property>
+                  <property name="url" type="string">${compiler:download.base}${installer:sys.version}/${compiler:linux.libreoffice.batchfile}</property>
+                </serializedBean>
+                <condition>Util.isLinux() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())
+
+</condition>
+              </action>
+              <action name="Make libreoffice-install-linux.sh executable" id="427" beanClass="com.install4j.runtime.beans.actions.files.SetModeAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="files" type="array" class="java.io.File" length="1">
+                    <element index="0">
+                      <object class="java.io.File">
+                        <string>${installer:sys.downloadsDir}${installer:sys.fileSeparator}${compiler:linux.libreoffice.batchfile}</string>
+                      </object>
+                    </element>
+                  </property>
+                  <property name="mode" type="string">777</property>
+                </serializedBean>
+                <condition>Util.isLinux() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action id="232" beanClass="com.install4j.runtime.beans.actions.control.SetMessageAction" actionElevationType="none" errorMessage="${i18n:error.install.libreoffice}">
+                <serializedBean>
+                  <property name="detailMessage" type="string">Installiere...</property>
+                  <property name="statusMessage" type="string">${i18n:msg.install.libreoffice}</property>
+                  <property name="useDetail" type="boolean" value="true" />
+                  <property name="useStatus" type="boolean" value="true" />
+                </serializedBean>
+              </action>
+              <action id="277" beanClass="com.install4j.runtime.beans.actions.control.SetProgressAction" actionElevationType="none">
+                <serializedBean>
+                  <property name="progressChangeType" type="enum" class="com.install4j.runtime.beans.actions.control.ProgressChangeType" value="SET_INDETERMINATE" />
+                </serializedBean>
+              </action>
+              <action name="libreoffice-install-win32.bat" id="274" beanClass="com.install4j.runtime.beans.actions.control.RunScriptAction" actionElevationType="elevated" errorMessage="${i18n:error.install.libreoffice}">
+                <serializedBean>
+                  <property name="script">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">
+String workingDir=(String)context.getVariable("sys.downloadsDir");
+
+Util.logInfo(null, "workingDir: " + workingDir);
+
+
+//ProcessBuilder pb=new ProcessBuilder(msiexec, "/quiet", "/qb", "/i", downloadFile, "/l*", "LibreOffice_install_log.txt", "REGISTER_NO_MSO_TYPES=1", "ISCHECKFORPRODUCTUPDATES=0", "REBOOTYESNO=No", "QUICKSTART=0", "ADDLOCAL=ALL", "INSTALLLOCATION=" + installLoc);
+//pb.directory(new File(workingDir));
+//pb.redirectErrorStream(true).start().waitFor();
+//return true;
+
+ProcessBuilder pb=new ProcessBuilder("cmd.exe", "/C", "libreoffice7-install-win32.bat");
+pb.directory(new File(workingDir));
+pb.redirectErrorStream(true).start().waitFor();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; !(Util.is64BitWindows()) &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action name="libreoffice-install-win64.bat" id="231" beanClass="com.install4j.runtime.beans.actions.control.RunScriptAction" actionElevationType="elevated" errorMessage="${i18n:error.install.libreoffice}">
+                <serializedBean>
+                  <property name="script">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">
+String workingDir=(String)context.getVariable("sys.downloadsDir");
+
+Util.logInfo(null, "workingDir: " + workingDir);
+
+
+//ProcessBuilder pb=new ProcessBuilder(msiexec, "/quiet", "/qb", "/i", downloadFile, "/l*", "LibreOffice_install_log.txt", "REGISTER_NO_MSO_TYPES=1", "ISCHECKFORPRODUCTUPDATES=0", "REBOOTYESNO=No", "QUICKSTART=0", "ADDLOCAL=ALL", "INSTALLLOCATION=" + installLoc);
+//pb.directory(new File(workingDir));
+//pb.redirectErrorStream(true).start().waitFor();
+//return true;
+
+ProcessBuilder pb=new ProcessBuilder("cmd.exe", "/C", "libreoffice7-install-win64.bat");
+pb.directory(new File(workingDir));
+pb.redirectErrorStream(true).start().waitFor();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+                <condition>Util.isWindows() &amp;&amp; Util.is64BitWindows() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString())</condition>
+              </action>
+              <action name="Add LibreOffice to PATH on Windows" id="377" beanClass="com.install4j.runtime.beans.actions.misc.ModifyEnvironmentVariableAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="type" type="enum" class="com.install4j.runtime.beans.actions.misc.ModifyStringType" value="APPEND" />
+                  <property name="userSpecific" type="boolean" value="false" />
+                  <property name="value" type="string">${installer:libreoffice.path}</property>
+                  <property name="variableName" type="string">PATH</property>
+                </serializedBean>
+              </action>
+            </actions>
+            <formComponents>
+              <formComponent id="513" beanClass="com.install4j.runtime.beans.formcomponents.ProgressComponent" useExternalParametrization="true" externalParametrizationName="Directory" externalParametrizationMode="include">
+                <externalParametrizationPropertyNames>
+                  <propertyName>statusVisible</propertyName>
+                  <propertyName>initialStatusMessage</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen name="Display Linux instructions for installing LibreOffice" id="425" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="scrollable" type="boolean" value="false" />
+              <property name="subTitle" type="string">${i18n:screens.libreofficeinstall.linuxhint.subtitle}</property>
+              <property name="title" type="string">LibreOffice (Linux)</property>
+            </serializedBean>
+            <condition>Util.isLinux() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString()) &amp;&amp; !context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+            <formComponents>
+              <formComponent id="517" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" useExternalParametrization="true" externalParametrizationName="Header" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="hideIfBlank" type="boolean" value="true" />
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+                <externalParametrizationPropertyNames>
+                  <propertyName>labelText</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="518" beanClass="com.install4j.runtime.beans.formcomponents.HtmlDisplayFormComponent" useExternalParametrization="true" externalParametrizationName="HTML display" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="displayedText" type="string">&lt;html&gt;
+${i18n:screens.libreofficeinstall.linuxhint}&lt;br/&gt;
+&lt;b&gt;${compiler:linux.libreoffice.batchfile}&lt;/b&gt; in &lt;b&gt;${installer:sys.downloadsDir}&lt;/b&gt;
+&lt;/html&gt;</property>
+                  <property name="fillVertical" type="boolean" value="true" />
+                  <property name="textSource" type="enum" class="com.install4j.runtime.beans.screens.components.TextSource" value="DIRECT" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>textSource</propertyName>
+                  <propertyName>displayedText</propertyName>
+                  <propertyName>displayedTextFile</propertyName>
+                  <propertyName>variableName</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="519" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">console.waitForEnter();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen name="Display Mac OS instructions for installing LibreOffice" id="426" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="scrollable" type="boolean" value="false" />
+              <property name="subTitle" type="string">${i18n:screens.libreofficeinstall.machint.subtitle}</property>
+              <property name="title" type="string">LibreOffice (Mac OS)</property>
+            </serializedBean>
+            <condition>Util.isMacOS() &amp;&amp; "install".equalsIgnoreCase(context.getVariable("libreoffice.installmode").toString()) &amp;&amp; !context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+            <formComponents>
+              <formComponent id="523" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" useExternalParametrization="true" externalParametrizationName="Header" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="hideIfBlank" type="boolean" value="true" />
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+                <externalParametrizationPropertyNames>
+                  <propertyName>labelText</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="524" beanClass="com.install4j.runtime.beans.formcomponents.HtmlDisplayFormComponent" useExternalParametrization="true" externalParametrizationName="HTML display" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="displayedText" type="string">&lt;html&gt;
+${i18n:screens.libreofficeinstall.machint}&lt;br/&gt;
+&lt;b&gt;${compiler:mac.libreoffice.downloadfile}&lt;/b&gt; and &lt;b&gt;${compiler:mac.libreoffice.downloadfile-langpack}&lt;/b&gt; in &lt;b&gt;${installer:sys.downloadsDir}&lt;/b&gt;
+&lt;/html&gt;
+
+</property>
+                  <property name="fillVertical" type="boolean" value="true" />
+                  <property name="textSource" type="enum" class="com.install4j.runtime.beans.screens.components.TextSource" value="DIRECT" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>textSource</propertyName>
+                  <propertyName>displayedText</propertyName>
+                  <propertyName>displayedTextFile</propertyName>
+                  <propertyName>variableName</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="525" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">console.waitForEnter();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="369" beanClass="com.install4j.runtime.beans.screens.AdditionalConfirmationsScreen">
+            <formComponents>
+              <formComponent id="530" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetBottom="10">
+                <serializedBean>
+                  <property name="labelText" type="string">${form:confirmationMessage}</property>
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+              </formComponent>
+              <formComponent name="Add a desktop link" id="370" beanClass="com.install4j.runtime.beans.formcomponents.CheckboxComponent">
+                <serializedBean>
+                  <property name="checkboxText" type="string">${i18n:CreateDesktopIcon}</property>
+                  <property name="initiallySelected" type="boolean" value="true" />
+                  <property name="variableName" type="string">createDesktopLinkAction</property>
+                </serializedBean>
+              </formComponent>
+              <formComponent name="Add an executable to the dock" id="372" beanClass="com.install4j.runtime.beans.formcomponents.CheckboxComponent">
+                <serializedBean>
+                  <property name="checkboxText" type="string">${i18n:AddToDock}</property>
+                  <property name="initiallySelected" type="boolean" value="true" />
+                  <property name="variableName" type="string">addToDockAction</property>
+                </serializedBean>
+                <visibilityScript>Util.isMacOS()</visibilityScript>
+              </formComponent>
+              <formComponent name="Create a quick launch icon" id="374" beanClass="com.install4j.runtime.beans.formcomponents.CheckboxComponent">
+                <serializedBean>
+                  <property name="checkboxText" type="string">${i18n:CreateQuickLaunchIcon}</property>
+                  <property name="initiallySelected" type="boolean" value="true" />
+                  <property name="variableName" type="string">createQuicklaunchIconAction</property>
+                </serializedBean>
+                <visibilityScript>Util.isWindows()</visibilityScript>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="8" beanClass="com.install4j.runtime.beans.screens.InstallationScreen" rollbackBarrier="true">
+            <actions>
+              <action name="Delete lib folder before installing update" id="1023" beanClass="com.install4j.runtime.beans.actions.files.DeleteFileAction" actionElevationType="elevated" rollbackBarrierExitCode="0" multiExec="true" failureStrategy="askRetryQuit" errorMessage="Alte Bibliotheken konnten nicht entfernt werden.">
+                <serializedBean>
+                  <property name="files" type="array" class="java.io.File" length="1">
+                    <element index="0">
+                      <object class="java.io.File">
+                        <string>${installer:sys.installationDir}/lib</string>
+                      </object>
+                    </element>
+                  </property>
+                  <property name="recursive" type="boolean" value="true" />
+                </serializedBean>
+                <condition>context.getBooleanVariable("sys.confirmedUpdateInstallation")</condition>
+              </action>
+              <action id="9" beanClass="com.install4j.runtime.beans.actions.InstallFilesAction" actionElevationType="elevated" errorMessage="${i18n:FileCorrupted}" />
+              <action id="10" beanClass="com.install4j.runtime.beans.actions.desktop.CreateProgramGroupAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="addUninstaller" type="boolean" value="true" />
+                  <property name="uninstallerMenuName" type="string">${i18n:UninstallerMenuEntry(${compiler:sys.fullName})}</property>
+                </serializedBean>
+                <condition>!context.getBooleanVariable("sys.programGroupDisabled")</condition>
+              </action>
+              <action id="11" beanClass="com.install4j.runtime.beans.actions.desktop.RegisterAddRemoveAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="itemName" type="string">${compiler:sys.fullName} ${compiler:sys.version}</property>
+                </serializedBean>
+              </action>
+              <action id="368" beanClass="com.install4j.runtime.beans.actions.desktop.CreateDesktopLinkAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="file">
+                    <object class="java.io.File">
+                      <string>j-lawyer-Client</string>
+                    </object>
+                  </property>
+                  <property name="name" type="string">${compiler:sys.fullName}</property>
+                </serializedBean>
+                <condition>context.getBooleanVariable("createDesktopLinkAction")</condition>
+              </action>
+              <action id="371" beanClass="com.install4j.runtime.beans.actions.desktop.AddToDockAction" actionElevationType="none">
+                <serializedBean>
+                  <property name="executable">
+                    <object class="java.io.File">
+                      <string>j-lawyer-Client</string>
+                    </object>
+                  </property>
+                </serializedBean>
+                <condition>context.getBooleanVariable("addToDockAction")</condition>
+              </action>
+              <action name="Set JLAWYERCLIENTHOME on Windows" id="551" beanClass="com.install4j.runtime.beans.actions.misc.ModifyEnvironmentVariableAction" actionElevationType="elevated">
+                <serializedBean>
+                  <property name="userSpecific" type="boolean" value="false" />
+                  <property name="value" type="string">${installer:sys.installationDir}</property>
+                  <property name="variableName" type="string">JLAWYERCLIENTHOME</property>
+                </serializedBean>
+              </action>
+              <action name="Copy JSB libs" id="928" beanClass="com.install4j.runtime.beans.actions.files.CopyFileAction" actionElevationType="elevated" rollbackBarrierExitCode="0" multiExec="true">
+                <serializedBean>
+                  <property name="destinationFile">
+                    <object class="java.io.File">
+                      <string>${installer:sys.installationDir}/jre/bin</string>
+                    </object>
+                  </property>
+                  <property name="files" type="array" class="java.io.File" length="3">
+                    <element index="0">
+                      <object class="java.io.File">
+                        <string>jsb.dll</string>
+                      </object>
+                    </element>
+                    <element index="1">
+                      <object class="java.io.File">
+                        <string>libjsb.jnilib</string>
+                      </object>
+                    </element>
+                    <element index="2">
+                      <object class="java.io.File">
+                        <string>libjsb.so</string>
+                      </object>
+                    </element>
+                  </property>
+                  <property name="overwriteMode" type="enum" class="com.install4j.api.context.OverwriteMode" value="ALWAYS" />
+                  <property name="showProgress" type="boolean" value="true" />
+                  <property name="triggerReboot" type="boolean" value="false" />
+                </serializedBean>
+              </action>
+            </actions>
+            <formComponents>
+              <formComponent id="553" beanClass="com.install4j.runtime.beans.formcomponents.ProgressComponent">
+                <serializedBean>
+                  <property name="initialStatusMessage" type="string">${i18n:WizardPreparing}</property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen name="Display default credentials" id="587" beanClass="com.install4j.runtime.beans.screens.FormScreen">
+            <serializedBean>
+              <property name="scrollable" type="boolean" value="false" />
+              <property name="subTitle" type="string">${i18n:screens.credentials.subtitle}</property>
+              <property name="title" type="string">${i18n:screens.credentials.title}</property>
+            </serializedBean>
+            <condition>Boolean.FALSE.equals(context.getVariable("sys.confirmedUpdateInstallation"))</condition>
+            <formComponents>
+              <formComponent id="590" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" useExternalParametrization="true" externalParametrizationName="Header" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="hideIfBlank" type="boolean" value="true" />
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+                <externalParametrizationPropertyNames>
+                  <propertyName>labelText</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="591" beanClass="com.install4j.runtime.beans.formcomponents.HtmlDisplayFormComponent" useExternalParametrization="true" externalParametrizationName="HTML display" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="displayedText" type="string">${i18n:screens.credentials.text}</property>
+                  <property name="fillVertical" type="boolean" value="true" />
+                  <property name="textSource" type="enum" class="com.install4j.runtime.beans.screens.components.TextSource" value="DIRECT" />
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>textSource</propertyName>
+                  <propertyName>displayedText</propertyName>
+                  <propertyName>displayedTextFile</propertyName>
+                  <propertyName>variableName</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent id="592" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">console.waitForEnter();
+return true;
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="12" beanClass="com.install4j.runtime.beans.screens.FinishedScreen" styleId="649" finishScreen="true">
+            <formComponents>
+              <formComponent id="594" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetBottom="10">
+                <serializedBean>
+                  <property name="labelText" type="string">${form:finishedMessage}</property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+        </screens>
+      </application>
+      <application id="uninstaller" beanClass="com.install4j.runtime.beans.applications.UninstallerApplication" launchInNewProcess="false">
+        <serializedBean>
+          <property name="customMacosExecutableName" type="string">${i18n:UninstallerMenuEntry(${compiler:sys.fullName})}</property>
+          <property name="useCustomMacosExecutableName" type="boolean" value="true" />
+        </serializedBean>
+        <startup>
+          <screen id="14" beanClass="com.install4j.runtime.beans.screens.StartupScreen" rollbackBarrierExitCode="0">
+            <actions>
+              <action id="20" beanClass="com.install4j.runtime.beans.actions.misc.LoadResponseFileAction" />
+              <action id="21" beanClass="com.install4j.runtime.beans.actions.misc.RequireInstallerPrivilegesAction" actionElevationType="none" />
+            </actions>
+          </screen>
+        </startup>
+        <screens>
+          <screen id="15" beanClass="com.install4j.runtime.beans.screens.UninstallWelcomeScreen" styleId="649">
+            <formComponents>
+              <formComponent id="600" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetBottom="10">
+                <serializedBean>
+                  <property name="labelText" type="string">${form:welcomeMessage}</property>
+                </serializedBean>
+                <visibilityScript>!context.isConsole()</visibilityScript>
+              </formComponent>
+              <formComponent id="601" beanClass="com.install4j.runtime.beans.formcomponents.ConsoleHandlerFormComponent">
+                <serializedBean>
+                  <property name="consoleScript">
+                    <object class="com.install4j.api.beans.ScriptProperty">
+                      <property name="value" type="string">String message = context.getMessage("ConfirmUninstall", context.getApplicationName());
+return console.askYesNo(message, true);
+</property>
+                    </object>
+                  </property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="16" beanClass="com.install4j.runtime.beans.screens.UninstallationScreen">
+            <actions>
+              <action id="17" beanClass="com.install4j.runtime.beans.actions.UninstallFilesAction" actionElevationType="elevated" />
+            </actions>
+            <formComponents>
+              <formComponent id="605" beanClass="com.install4j.runtime.beans.formcomponents.ProgressComponent">
+                <serializedBean>
+                  <property name="initialStatusMessage" type="string">${i18n:UninstallerPreparing}</property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+          <screen id="19" beanClass="com.install4j.runtime.beans.screens.UninstallFailureScreen" finishScreen="true" />
+          <screen id="18" beanClass="com.install4j.runtime.beans.screens.UninstallSuccessScreen" styleId="649" finishScreen="true">
+            <formComponents>
+              <formComponent id="608" beanClass="com.install4j.runtime.beans.formcomponents.MultilineLabelComponent" insetBottom="10">
+                <serializedBean>
+                  <property name="labelText" type="string">${form:successMessage}</property>
+                </serializedBean>
+              </formComponent>
+            </formComponents>
+          </screen>
+        </screens>
+      </application>
+    </applications>
+    <styles defaultStyleId="643">
+      <style name="Standard" id="643" beanClass="com.install4j.runtime.beans.styles.FormStyle">
+        <formComponents>
+          <formComponent name="Header" id="644" beanClass="com.install4j.runtime.beans.styles.NestedStyleComponent" insetTop="0" insetBottom="0">
+            <serializedBean>
+              <property name="styleId" type="string">656</property>
+            </serializedBean>
+          </formComponent>
+          <group name="Main" id="645" beanClass="com.install4j.runtime.beans.groups.VerticalFormComponentGroup">
+            <beans>
+              <formComponent id="646" beanClass="com.install4j.runtime.beans.styles.ContentComponent" insetTop="10" insetLeft="20" insetBottom="10" insetRight="20" />
+              <formComponent name="Watermark" id="647" beanClass="com.install4j.runtime.beans.formcomponents.SeparatorComponent" insetTop="0" insetLeft="5" insetBottom="0" useExternalParametrization="true" externalParametrizationName="Custom watermark" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="enabledTitleText" type="boolean" value="false" />
+                  <property name="labelText" type="string">install4j</property>
+                </serializedBean>
+                <externalParametrizationPropertyNames>
+                  <propertyName>labelText</propertyName>
+                </externalParametrizationPropertyNames>
+              </formComponent>
+              <formComponent name="Footer" id="648" beanClass="com.install4j.runtime.beans.styles.NestedStyleComponent" insetTop="0" insetBottom="0">
+                <serializedBean>
+                  <property name="styleId" type="string">660</property>
+                </serializedBean>
+              </formComponent>
+            </beans>
+          </group>
+        </formComponents>
+      </style>
+      <style name="Banner" id="649" beanClass="com.install4j.runtime.beans.styles.FormStyle">
+        <formComponents>
+          <group id="650" beanClass="com.install4j.runtime.beans.groups.VerticalFormComponentGroup" useExternalParametrization="true" externalParametrizationName="Customize banner image" externalParametrizationMode="include">
+            <serializedBean>
+              <property name="backgroundColor">
+                <object class="com.install4j.runtime.beans.LightOrDarkColor">
+                  <object class="java.awt.Color">
+                    <int>255</int>
+                    <int>255</int>
+                    <int>255</int>
+                    <int>255</int>
+                  </object>
+                  <object class="java.awt.Color">
+                    <int>49</int>
+                    <int>52</int>
+                    <int>53</int>
+                    <int>255</int>
+                  </object>
+                </object>
+              </property>
+              <property name="borderSides">
+                <object class="com.install4j.runtime.beans.formcomponents.BorderSides">
+                  <property name="bottom" type="boolean" value="true" />
+                </object>
+              </property>
+              <property name="imageEdgeBackgroundColor">
+                <object class="com.install4j.runtime.beans.LightOrDarkColor">
+                  <object class="java.awt.Color">
+                    <int>25</int>
+                    <int>143</int>
+                    <int>220</int>
+                    <int>255</int>
+                  </object>
+                  <object class="java.awt.Color">
+                    <int>0</int>
+                    <int>74</int>
+                    <int>151</int>
+                    <int>255</int>
+                  </object>
+                </object>
+              </property>
+              <property name="imageEdgeBorder" type="boolean" value="true" />
+              <property name="imageFile">
+                <object class="com.install4j.api.beans.ExternalFile">
+                  <string>${compiler:sys.install4jHome}/resource/styles/wizard.png</string>
+                </object>
+              </property>
+              <property name="insets">
+                <object class="java.awt.Insets">
+                  <int>5</int>
+                  <int>10</int>
+                  <int>10</int>
+                  <int>10</int>
+                </object>
+              </property>
+            </serializedBean>
+            <beans>
+              <formComponent id="651" beanClass="com.install4j.runtime.beans.styles.ScreenTitleComponent" insetTop="0">
+                <serializedBean>
+                  <property name="labelFontSizePercent" type="int" value="130" />
+                  <property name="labelFontStyle" type="enum" class="com.install4j.runtime.beans.formcomponents.FontStyle" value="BOLD" />
+                  <property name="labelFontType" type="enum" class="com.install4j.runtime.beans.formcomponents.FontType" value="DERIVED" />
+                </serializedBean>
+              </formComponent>
+              <formComponent id="652" beanClass="com.install4j.runtime.beans.formcomponents.SeparatorComponent" />
+              <formComponent id="653" beanClass="com.install4j.runtime.beans.styles.ContentComponent" insetTop="10" insetBottom="0" />
+            </beans>
+            <externalParametrizationPropertyNames>
+              <propertyName>imageAnchor</propertyName>
+              <propertyName>imageEdgeBackgroundColor</propertyName>
+              <propertyName>imageFile</propertyName>
+            </externalParametrizationPropertyNames>
+          </group>
+          <formComponent id="654" beanClass="com.install4j.runtime.beans.styles.NestedStyleComponent" insetBottom="0">
+            <serializedBean>
+              <property name="styleId" type="string">660</property>
+            </serializedBean>
+          </formComponent>
+        </formComponents>
+      </style>
+      <group name="Style components" id="655" beanClass="com.install4j.runtime.beans.groups.StyleGroup">
+        <beans>
+          <style name="Standard header" id="656" beanClass="com.install4j.runtime.beans.styles.FormStyle">
+            <serializedBean>
+              <property name="fillVertical" type="boolean" value="false" />
+              <property name="standalone" type="boolean" value="false" />
+              <property name="verticalAnchor" type="enum" class="com.install4j.api.beans.Anchor" value="NORTH" />
+            </serializedBean>
+            <formComponents>
+              <group id="657" beanClass="com.install4j.runtime.beans.groups.VerticalFormComponentGroup" useExternalParametrization="true" externalParametrizationName="Customize title bar" externalParametrizationMode="include">
+                <serializedBean>
+                  <property name="backgroundColor">
+                    <object class="com.install4j.runtime.beans.LightOrDarkColor">
+                      <object class="java.awt.Color">
+                        <int>255</int>
+                        <int>255</int>
+                        <int>255</int>
+                        <int>255</int>
+                      </object>
+                      <object class="java.awt.Color">
+                        <int>49</int>
+                        <int>52</int>
+                        <int>53</int>
+                        <int>255</int>
+                      </object>
+                    </object>
+                  </property>
+                  <property name="borderSides">
+                    <object class="com.install4j.runtime.beans.formcomponents.BorderSides">
+                      <property name="bottom" type="boolean" value="true" />
+                    </object>
+                  </property>
+                  <property name="imageAnchor" type="enum" class="com.install4j.api.beans.Anchor" value="NORTHEAST" />
+                  <property name="imageEdgeBorderWidth" type="int" value="2" />
+                  <property name="imageFile">
+                    <object class="com.install4j.api.beans.ExternalFile">
+                      <string>icon:${installer:sys.installerApplicationMode}_header.png</string>
+                    </object>
+                  </property>
+                  <property name="imageInsets">
+                    <object class="java.awt.Insets">
+                      <int>0</int>
+                      <int>5</int>
+                      <int>1</int>
+                      <int>1</int>
+                    </object>
+                  </property>
+                  <property name="insets">
+                    <object class="java.awt.Insets">
+                      <int>0</int>
+                      <int>20</int>
+                      <int>0</int>
+                      <int>10</int>
+                    </object>
+                  </property>
+                </serializedBean>
+                <beans>
+                  <formComponent name="Title" id="658" beanClass="com.install4j.runtime.beans.styles.ScreenTitleComponent">
+                    <serializedBean>
+                      <property name="labelFontStyle" type="enum" class="com.install4j.runtime.beans.formcomponents.FontStyle" value="BOLD" />
+                      <property name="labelFontType" type="enum" class="com.install4j.runtime.beans.formcomponents.FontType" value="DERIVED" />
+                    </serializedBean>
+                  </formComponent>
+                  <formComponent name="Subtitle" id="659" beanClass="com.install4j.runtime.beans.styles.ScreenTitleComponent" insetLeft="8">
+                    <serializedBean>
+                      <property name="titleType" type="enum" class="com.install4j.runtime.beans.styles.TitleType" value="SUB_TITLE" />
+                    </serializedBean>
+                  </formComponent>
+                </beans>
+                <externalParametrizationPropertyNames>
+                  <propertyName>backgroundColor</propertyName>
+                  <propertyName>foregroundColor</propertyName>
+                  <propertyName>imageAnchor</propertyName>
+                  <propertyName>imageFile</propertyName>
+                  <propertyName>imageOverlap</propertyName>
+                </externalParametrizationPropertyNames>
+              </group>
+            </formComponents>
+          </style>
+          <style name="Standard footer" id="660" beanClass="com.install4j.runtime.beans.styles.FormStyle">
+            <serializedBean>
+              <property name="fillVertical" type="boolean" value="false" />
+              <property name="standalone" type="boolean" value="false" />
+              <property name="verticalAnchor" type="enum" class="com.install4j.api.beans.Anchor" value="SOUTH" />
+            </serializedBean>
+            <formComponents>
+              <group id="661" beanClass="com.install4j.runtime.beans.groups.HorizontalFormComponentGroup">
+                <serializedBean>
+                  <property name="alignFirstLabel" type="boolean" value="false" />
+                  <property name="insets">
+                    <object class="java.awt.Insets">
+                      <int>3</int>
+                      <int>5</int>
+                      <int>8</int>
+                      <int>5</int>
+                    </object>
+                  </property>
+                </serializedBean>
+                <beans>
+                  <formComponent id="662" beanClass="com.install4j.runtime.beans.formcomponents.SpringComponent" />
+                  <formComponent name="Back button" id="663" beanClass="com.install4j.runtime.beans.styles.StandardControlButtonComponent">
+                    <serializedBean>
+                      <property name="buttonText" type="string">&lt; ${i18n:ButtonBack}</property>
+                      <property name="controlButtonType" type="enum" class="com.install4j.api.context.ControlButtonType" value="PREVIOUS" />
+                    </serializedBean>
+                  </formComponent>
+                  <formComponent name="Next button" id="664" beanClass="com.install4j.runtime.beans.styles.StandardControlButtonComponent">
+                    <serializedBean>
+                      <property name="buttonText" type="string">${i18n:ButtonNext} &gt;</property>
+                      <property name="controlButtonType" type="enum" class="com.install4j.api.context.ControlButtonType" value="NEXT" />
+                    </serializedBean>
+                  </formComponent>
+                  <formComponent name="Cancel button" id="665" beanClass="com.install4j.runtime.beans.styles.StandardControlButtonComponent" insetLeft="5">
+                    <serializedBean>
+                      <property name="buttonText" type="string">${i18n:ButtonCancel}</property>
+                      <property name="controlButtonType" type="enum" class="com.install4j.api.context.ControlButtonType" value="CANCEL" />
+                    </serializedBean>
+                  </formComponent>
+                </beans>
+              </group>
+            </formComponents>
+          </style>
+        </beans>
+      </group>
+    </styles>
+  </installerGui>
+  <mediaSets>
+    <windows name="Windows-x86" id="28" architecture="32">
+      <jreBundle release="openjdk8/jdk8u212-b04" includedJre="OpenJDK8U-jre_x86-32_windows_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </windows>
+    <windows name="Windows-x64" id="29" architecture="64">
+      <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_windows_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </windows>
+    <macos name="Mac OS X Single Bundle Intel" id="30" mediaFileName="${compiler:sys.shortName}_macos_Intel-x64_${compiler:sys.version}" launcherId="27">
+      <jreBundle jdkProviderId="Liberica" release="17/17.0.4.1+1" includedJre="OpenJDK8U-jre_x64_mac_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </macos>
+    <unixInstaller name="Unix Installer" id="31">
+      <jreBundle includedJre="OpenJDK8U-jre_x64_linux_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </unixInstaller>
+    <linuxDeb name="Linux Deb Archive" id="670" dependencies="openjdk-8-jre,libreoffice,libreoffice-l10n-de,libreoffice-help-de,unoconv" bzip="true" description="j-lawyer.org Client" maintainerEmail="info@j-lawyer.org">
+      <jreBundle jreBundleSource="none" manualJreEntry="true" />
+      <postInstallScript>cp /opt/j-lawyer-client/j-lawyer-client.desktop /usr/share/applications/j-lawyer-client.desktop
+update-alternatives --set java /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java</postInstallScript>
+    </linuxDeb>
+    <linuxRPM name="openSUSE RPM" id="678" mediaFileName="${compiler:sys.shortName}_openSUSE_${compiler:sys.platform}_${compiler:sys.version}" dependencies="java-1_8_0-openjdk libreoffice libreoffice-l10n-de unoconv">
+      <jreBundle jreBundleSource="none" />
+      <postInstallScript>cp /opt/j-lawyer-client/j-lawyer-client.desktop /usr/share/applications/j-lawyer-client.desktop
+update-alternatives --set java /usr/lib64/jvm/jre-1.8.0-openjdk/bin/java</postInstallScript>
+    </linuxRPM>
+    <linuxRPM name="RedHat RPM" id="680" mediaFileName="${compiler:sys.shortName}_CentOS-Fedora-RedHat_${compiler:sys.platform}_${compiler:sys.version}" dependencies="java-1.8.0-openjdk libreoffice libreoffice-langpack-de unoconv">
+      <jreBundle jreBundleSource="none" />
+      <postInstallScript>cp /opt/j-lawyer-client/j-lawyer-client.desktop /usr/share/applications/j-lawyer-client.desktop
+update-alternatives --set java /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.181.b15-5.fc29.x86_64/jre/bin/java</postInstallScript>
+    </linuxRPM>
+    <unixInstaller name="Unix Installer ARM64" id="1014" mediaFileName="${compiler:sys.shortName}_unix_ARM64_${compiler:sys.version}">
+      <jreBundle jreBundleSource="none" includedJre="OpenJDK8U-jre_x64_linux_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </unixInstaller>
+    <macos name="Mac OS X Single Bundle Apple Silicon" id="1018" mediaFileName="${compiler:sys.shortName}_macos_AppleSilicon_${compiler:sys.version}" architecture="aarch64" launcherId="27">
+      <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_mac_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </macos>
+    <windows name="Windows-ARM64" id="1022" architecture="arm64">
+      <jreBundle release="openjdk8/jdk8u212-b04_openj9-0.14.2" includedJre="OpenJDK8U-jre_x64_windows_hotspot_8u212b04.tar.gz" manualJreEntry="true" />
+    </windows>
+    <macosArchive name="macOS Single Bundle Archive Apple Silicon" id="1028" mediaFileName="${compiler:sys.shortName}_macos_AppleSilicon_${compiler:sys.version}" architecture="aarch64" launcherId="27" />
+    <macosArchive name="macOS Single Bundle Archive Intel" id="1044" mediaFileName="${compiler:sys.shortName}_macos_AppleSilicon_${compiler:sys.version}" launcherId="27" />
+  </mediaSets>
+  <buildIds buildAll="false">
+    <mediaSet refId="1028" />
+  </buildIds>
+  <buildOptions disableSigning="true" />
+</install4j>
