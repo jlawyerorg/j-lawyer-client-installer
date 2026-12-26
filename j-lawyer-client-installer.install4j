@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <install4j version="11.0.5" transformSequenceNumber="11">
   <directoryPresets config="./apple-jkitconsult-2027.p12" />
-  <application name="j-lawyer.org (Client)" applicationId="2679-5007-8596-7844" mediaDir="./media" compression="9" lzmaCompression="true" pack200Compression="true" shortName="j-lawyer-client" publisher="j-lawyer.org" publisherWeb="https://www.j-lawyer.org" version="3.5.0.3" allPathsRelative="true" macVolumeId="1fed40d665d2ed1b" javaMinVersion="1.8">
+  <application name="j-lawyer.org (Client)" applicationId="2679-5007-8596-7844" mediaDir="./media" compression="9" lzmaCompression="true" pack200Compression="true" shortName="j-lawyer-client" publisher="j-lawyer.org" publisherWeb="https://www.j-lawyer.org" version="4.0.0.1" allPathsRelative="true" macVolumeId="1fed40d665d2ed1b" javaMinVersion="1.8">
     <languages>
       <principalLanguage id="de" customLocalizationFile="./j-lawyer-installer-client-i18n.properties" />
       <additionalLanguages>
@@ -22,7 +22,7 @@
       <variable name="download.3rdparty.mysql.version" value="5.7" />
     </variables>
     <codeSigning macEnabled="true" macPkcs12File="./apple-jkitconsult-2027.p12" windowsPkcs12File="./windows-codesigning-sectigo-jenskutschke.pfx" macNotarize="true" macApiIssuer="ba37b339-154b-470f-ad78-9f9cb90e2854" macApiKey="YVU33UGRT6" macApiPrivateKey="./AuthKey_YVU33UGRT6.p8" />
-    <jreBundles jdkProviderId="Liberica" release="17/17.0.19+11">
+    <jreBundles jdkProviderId="Liberica" release="17/17.0.21.1+5">
       <modules>
         <defaultModules set="all" />
       </modules>
